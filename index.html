@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bar El Rincón Sevillano — Desde 1978, El Carmel, Barcelona</title>
+<meta name="description" content="Bar-Restaurante familiar en El Carmel, Barcelona. Cocina casera andaluza desde 1978: tortilla, gazpacho, carrilleras y menú del día.">
+<style>
+  :root{
+    --azul-toldo: #1a5da3;
+    --azul-oscuro: #0f3f75;
+    --amarillo: #f2c230;
+    --amarillo-suave: #f7d968;
+    --verde-puerta: #1f4a3d;
+    --verde-oscuro: #163529;
+    --piedra: #ded0b0;
+    --piedra-clara: #f2ead6;
+    --crema: #faf6ec;
+    --texto: #26241d;
+    --texto-suave: #55503f;
+    --blanco: #ffffff;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body{
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    background: var(--crema);
+    color: var(--texto);
+    line-height: 1.65;
+    font-size: 16.5px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,h2,h3,.brand{ font-family: 'Trebuchet MS', 'Helvetica Neue', Arial, sans-serif; }
+
+  a{ color: inherit; }
+
+  img{ max-width:100%; display:block; }
+
+  .container{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    background: var(--azul-toldo);
+    background-image: linear-gradient(180deg, var(--azul-toldo) 0%, var(--azul-oscuro) 100%);
+    color: var(--blanco);
+    position: sticky;
+    top:0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(15,63,117,0.25);
+    border-bottom: 6px solid var(--amarillo);
+  }
+
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .brand{
+    display:flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand .top{
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--amarillo-suave);
+    font-weight: 700;
+  }
+
+  .brand .main{
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .nav-right{
+    display:flex;
+    align-items:center;
+    gap: 22px;
+  }
+
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap: 26px;
+  }
+
+  nav a{
+    text-decoration:none;
+    color: var(--blanco);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  nav a:hover{
+    border-color: var(--amarillo);
+    color: var(--amarillo-suave);
+  }
+
+  nav a.nav-cta{
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+    padding: 8px 16px;
+    border-radius: 3px;
+    border-bottom: none;
+    font-weight: 800;
+  }
+
+  nav a.nav-cta:hover{
+    color: var(--azul-oscuro);
+    background: var(--amarillo-suave);
+  }
+
+  .lang-switch{
+    display:flex;
+    gap: 4px;
+    background: rgba(0,0,0,0.18);
+    border-radius: 20px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+
+  .lang-btn{
+    border:none;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 5px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: 'Trebuchet MS', sans-serif;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .lang-btn:hover{ color: var(--blanco); }
+
+  .lang-btn.active{
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+  }
+
+  .nav-toggle{ display:none; }
+
+  /* ===== HERO ===== */
+  .hero{
+    position: relative;
+    background:
+      repeating-linear-gradient(180deg, var(--azul-toldo) 0px, var(--azul-toldo) 46px, var(--azul-oscuro) 46px, var(--azul-oscuro) 92px);
+    color: var(--blanco);
+    padding: 100px 24px 90px;
+    text-align:center;
+    overflow: hidden;
+    border-bottom: 10px solid var(--verde-puerta);
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(15,63,117,0.15), rgba(15,63,117,0.75) 75%);
+  }
+
+  .hero-inner{
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .est-badge{
+    display:inline-block;
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    padding: 7px 18px;
+    border-radius: 3px;
+    margin-bottom: 26px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  }
+
+  .hero h1{
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.35);
+    margin-bottom: 18px;
+  }
+
+  .hero .tagline{
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.28rem;
+    color: var(--amarillo-suave);
+    margin-bottom: 34px;
+  }
+
+  .hero-cta{
+    display:flex;
+    gap: 16px;
+    justify-content:center;
+    flex-wrap: wrap;
+  }
+
+  .btn{
+    display:inline-block;
+    padding: 14px 32px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration:none;
+    border-radius: 3px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    font-family: 'Trebuchet MS', sans-serif;
+    border: none;
+  }
+
+  .btn:hover{ transform: translateY(-2px); }
+
+  .btn-gold{
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  }
+
+  .btn-outline{
+    background: transparent;
+    color: var(--blanco);
+    border: 2px solid var(--blanco);
+  }
+
+  .btn-outline:hover{ background: rgba(255,255,255,0.12); }
+
+  .btn-green{
+    background: var(--verde-puerta);
+    color: var(--piedra-clara);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  }
+
+  /* ===== RIBBON / MARQUEE ===== */
+  .ribbon{
+    background: var(--verde-puerta);
+    color: var(--piedra-clara);
+    padding: 12px 0;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ribbon-track{
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-left 32s linear infinite;
+  }
+
+  @keyframes scroll-left{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-100%); }
+  }
+
+  .ribbon-track span{ margin: 0 28px; color: var(--amarillo-suave); }
+
+  /* ===== SECTION HEADINGS ===== */
+  .section{ padding: 88px 0; }
+
+  .section-head{
+    text-align:center;
+    max-width: 640px;
+    margin: 0 auto 52px;
+  }
+
+  .eyebrow{
+    display:block;
+    font-size: 0.82rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--azul-toldo);
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .section-head h2{
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    color: var(--verde-oscuro);
+    margin-bottom: 14px;
+  }
+
+  .section-head p{
+    color: var(--texto-suave);
+    font-size: 1.08rem;
+  }
+
+  .divider{
+    width: 70px;
+    height: 4px;
+    background: var(--amarillo);
+    margin: 22px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about{
+    background: var(--piedra-clara);
+  }
+
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items:center;
+  }
+
+  .about-text .eyebrow{ margin-bottom: 16px; }
+
+  .about-text h2{
+    color:var(--verde-oscuro);
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+    margin-bottom: 30px;
+    line-height: 1.3;
+  }
+
+  .about-text p{
+    margin-bottom: 18px;
+    color: var(--texto-suave);
+    font-size: 1.07rem;
+  }
+
+  .about-text strong{ color: var(--verde-oscuro); }
+
+  .about-panel{
+    background: var(--azul-toldo);
+    background-image: linear-gradient(160deg, var(--azul-toldo), var(--azul-oscuro));
+    color: var(--blanco);
+    border-radius: 8px;
+    padding: 42px 34px;
+    box-shadow: 0 16px 40px rgba(15,63,117,0.28);
+    border-top: 6px solid var(--amarillo);
+  }
+
+  .about-panel h3{
+    font-size: 1.25rem;
+    margin-bottom: 22px;
+    color: var(--amarillo-suave);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .stat-row{
+    display:flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .stat-row:last-child{ border-bottom:none; }
+
+  .stat-num{
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--amarillo);
+  }
+
+  /* ===== MENU ===== */
+  .menu{ background: var(--crema); }
+
+  .menu-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .menu-card{
+    background: var(--blanco);
+    border: 1px solid #e6dcc4;
+    border-radius: 8px;
+    padding: 32px 26px;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .menu-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 18px 34px rgba(26,93,163,0.15);
+    border-color: var(--amarillo);
+  }
+
+  .menu-card .tag{
+    display:inline-block;
+    background: var(--verde-puerta);
+    color: var(--piedra-clara);
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+
+  .menu-card h3{
+    font-size: 1.2rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 10px;
+  }
+
+  .menu-card p{
+    color: var(--texto-suave);
+    font-size: 0.98rem;
+  }
+
+  .menu-note{
+    margin-top: 44px;
+    background: var(--verde-puerta);
+    color: var(--piedra-clara);
+    text-align:center;
+    padding: 30px;
+    border-radius: 8px;
+  }
+
+  .menu-note strong{ color: var(--amarillo-suave); font-size: 1.1rem; }
+
+  /* ===== REVIEWS ===== */
+  .reviews{
+    background: var(--azul-oscuro);
+    background-image: linear-gradient(180deg, var(--azul-oscuro), #0a2c52);
+    color: var(--blanco);
+  }
+
+  .reviews .section-head p{ color: #cfe0f2; }
+  .reviews .eyebrow{ color: var(--amarillo-suave); }
+  .reviews .section-head h2{ color: var(--blanco); }
+
+  .review-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .review-card{
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 8px;
+    padding: 30px 26px;
+    backdrop-filter: blur(2px);
+  }
+
+  .stars{
+    color: var(--amarillo);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .review-card p.quote{
+    font-style: italic;
+    font-size: 1.02rem;
+    color: #eef3fa;
+    margin-bottom: 18px;
+  }
+
+  .reviewer{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+  }
+
+  .reviewer-initial{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+    font-weight: 800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: 'Trebuchet MS', sans-serif;
+  }
+
+  .reviewer-name{ font-weight: 700; font-size: 0.95rem; }
+  .reviewer-meta{ font-size: 0.82rem; color: #b9cbe0; }
+
+  .rating-summary{
+    text-align:center;
+    margin-top: 48px;
+    font-size: 1rem;
+    color: var(--amarillo-suave);
+  }
+
+  .rating-summary .score{
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--amarillo);
+    display:block;
+    margin-bottom: 6px;
+  }
+
+  /* ===== INFO / VISIT ===== */
+  .visit{ background: var(--piedra-clara); }
+
+  .visit-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .info-card{
+    background: var(--blanco);
+    border-radius: 8px;
+    padding: 36px 32px;
+    border-left: 6px solid var(--azul-toldo);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+  }
+
+  .info-card h3{
+    color: var(--verde-oscuro);
+    font-size: 1.15rem;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .info-line{
+    display:flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd0ac;
+    font-size: 0.97rem;
+    color: var(--texto-suave);
+  }
+
+  .info-line:last-child{ border-bottom:none; }
+  .info-line span:first-child{ font-weight:700; color: var(--texto); }
+
+  .info-card.alt{ border-left-color: var(--verde-puerta); }
+
+  .info-card p{ color: var(--texto-suave); margin-bottom: 14px; }
+  .info-card address{ font-style:normal; color: var(--texto-suave); }
+
+  /* ===== RESERVAR / BOOKING ===== */
+  .reservar{
+    background: var(--verde-oscuro);
+    background-image: linear-gradient(180deg, var(--verde-oscuro), #0f2620);
+    color: var(--piedra-clara);
+  }
+
+  .reservar .eyebrow{ color: var(--amarillo-suave); }
+  .reservar .section-head h2{ color: var(--blanco); }
+  .reservar .section-head p{ color: #cfe3d7; }
+
+  .reservar-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items:start;
+  }
+
+  .reservar-form{
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 8px;
+    padding: 32px;
+  }
+
+  .form-row{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-field{ display:flex; flex-direction:column; gap:6px; }
+
+  .form-field.full{ grid-column: 1 / -1; }
+
+  .form-field label{
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-family: 'Trebuchet MS', sans-serif;
+    color: var(--amarillo-suave);
+  }
+
+  .form-field input, .form-field select{
+    padding: 12px 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.95);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 0.98rem;
+  }
+
+  .form-field input:focus, .form-field select:focus{
+    outline: 2px solid var(--amarillo);
+  }
+
+  .reservar-form .btn{ width:100%; margin-top: 6px; }
+
+  .reservar-note{
+    font-size: 0.82rem;
+    color: #a9c2b3;
+    margin-top: 14px;
+    text-align:center;
+  }
+
+  .reservar-direct{
+    display:flex;
+    flex-direction:column;
+    gap: 18px;
+  }
+
+  .reservar-direct .direct-card{
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 8px;
+    padding: 26px 28px;
+    display:flex;
+    align-items:center;
+    gap: 18px;
+  }
+
+  .direct-card .icon{
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--amarillo);
+    color: var(--verde-oscuro);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 1.4rem;
+    font-weight:800;
+    flex-shrink:0;
+  }
+
+  .direct-card h4{
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 1.02rem;
+    margin-bottom: 4px;
+    color: var(--blanco);
+  }
+
+  .direct-card p{ font-size: 0.9rem; color: #c3d6ca; margin-bottom: 10px; }
+
+  .direct-card .btn{ padding: 10px 20px; font-size: 0.82rem; }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background: var(--verde-oscuro);
+    color: #d9e5dc;
+    padding: 50px 0 26px;
+    text-align:center;
+  }
+
+  footer .brand-line{
+    font-family: 'Trebuchet MS', sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--amarillo-suave);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  footer .foot-tag{
+    font-style: italic;
+    color: #b6c9bb;
+    margin-bottom: 26px;
+  }
+
+  footer .foot-links{
+    display:flex;
+    gap: 24px;
+    justify-content:center;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+    font-size: 0.9rem;
+  }
+
+  footer .foot-links a{ text-decoration:none; color: #d9e5dc; }
+  footer .foot-links a:hover{ color: var(--amarillo-suave); }
+
+  footer .fine{
+    font-size: 0.8rem;
+    color: #7fa08a;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+  }
+
+  footer .demo-note{
+    font-size: 0.72rem;
+    color: #5c7d68;
+    margin-top: 14px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px){
+    .nav-right{ order: 3; width:100%; justify-content:space-between; }
+    .nav-wrap{ flex-wrap: wrap; }
+    nav{ order: 4; width:100%; }
+    nav ul{
+      position: static;
+      background: transparent;
+      flex-direction: column;
+      align-items:center;
+      gap:0;
+      max-height:0;
+      overflow:hidden;
+      transition: max-height 0.3s ease;
+      width:100%;
+    }
+    nav ul.open{ max-height: 420px; }
+    nav li{ width:100%; text-align:center; }
+    nav a{ display:block; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    nav a.nav-cta{ margin: 10px auto; display:inline-block; }
+    .nav-toggle{
+      display:block;
+      background:none;
+      border:none;
+      color: var(--blanco);
+      font-size: 1.6rem;
+      cursor:pointer;
+    }
+    .about-grid, .visit-grid, .reservar-grid{ grid-template-columns: 1fr; }
+    .menu-grid, .review-grid{ grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px){
+    body{ font-size: 16px; }
+    .section{ padding: 64px 0; }
+    .hero{ padding: 76px 20px 64px; }
+    .hero h1{ font-size: clamp(1.9rem, 8vw, 2.6rem); }
+    .hero .tagline{ font-size: 1.05rem; }
+    .container{ padding: 0 18px; }
+    .form-row{ grid-template-columns: 1fr; }
+    .about-panel{ padding: 30px 24px; }
+    .reservar-form{ padding: 24px 20px; }
+    .direct-card{ flex-direction:column; text-align:center; }
+    .lang-switch{ order:2; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <span class="top" data-i18n="brandTop">Bar · Restaurante</span>
+      <span class="main">El Rincón Sevillano</span>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn active" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="ca">CA</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">&#9776;</button>
+    </div>
+    <nav>
+      <ul id="navMenu">
+        <li><a href="#historia" data-i18n="navHistoria">Historia</a></li>
+        <li><a href="#carta" data-i18n="navCarta">La Carta</a></li>
+        <li><a href="#opiniones" data-i18n="navOpiniones">Opiniones</a></li>
+        <li><a href="#visitanos" data-i18n="navVisitanos">Cómo Llegar</a></li>
+        <li><a href="#reservar" class="nav-cta" data-i18n="navReservar">Reservar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="est-badge" data-i18n="heroBadge">Desde 1978 · El Carmel, Barcelona</span>
+    <h1>El Rincón Sevillano</h1>
+    <p class="tagline" data-i18n="heroTagline">"Dando bien de comer" desde hace más de cuatro décadas</p>
+    <div class="hero-cta">
+      <a href="#carta" class="btn btn-gold" data-i18n="heroBtnCarta">Ver la Carta</a>
+      <a href="#reservar" class="btn btn-green" data-i18n="heroBtnReservar">Reservar Mesa</a>
+      <a href="#visitanos" class="btn btn-outline" data-i18n="heroBtnLlegar">Cómo Llegar</a>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon">
+  <div class="ribbon-track" id="ribbonTrack">
+    <span data-i18n="rib1">★ Tortilla de patata casera</span>
+    <span data-i18n="rib2">★ Menú del día</span>
+    <span data-i18n="rib3">★ Carrilleras al vino</span>
+    <span data-i18n="rib4">★ Gazpacho de temporada</span>
+    <span data-i18n="rib5">★ Macarrones a la navarra</span>
+    <span data-i18n="rib6">★ Ambiente familiar desde 1978</span>
+    <span data-i18n="rib1">★ Tortilla de patata casera</span>
+    <span data-i18n="rib2">★ Menú del día</span>
+    <span data-i18n="rib3">★ Carrilleras al vino</span>
+    <span data-i18n="rib4">★ Gazpacho de temporada</span>
+    <span data-i18n="rib5">★ Macarrones a la navarra</span>
+    <span data-i18n="rib6">★ Ambiente familiar desde 1978</span>
+  </div>
+</div>
+
+<section class="about" id="historia">
+  <div class="container about-grid">
+    <div class="about-text">
+      <span class="eyebrow" data-i18n="historiaEyebrow">Nuestra Historia</span>
+      <h2 data-i18n="historiaH2">Un rincón de Andalucía en pleno Carmel</h2>
+      <p data-i18n="historiaP1">Corría 1978 cuando <strong>Mercedes</strong>, granadina, y <strong>Juan</strong>, sevillano, abrieron las puertas de este bar con una idea muy sencilla: dar bien de comer, con cariño y sin prisas. Cuatro décadas después, sus hijos <strong>Jordi y Laura</strong> siguen al frente de los fogones, manteniendo intacta la decoración, el trato y ese sabor de siempre.</p>
+      <p data-i18n="historiaP2">Aquí no encontrarás cartas de diseño ni platos de moda. Encontrarás una cocina de cuchara, guisos que llevan horas al fuego y una tortilla que, según cuentan los vecinos del barrio, es de las mejores de Barcelona. También encontrarás la bufanda del Betis colgada en la pared, tertulia de barra y clientes que llevan comiendo aquí desde niños.</p>
+      <p data-i18n="historiaP3">No somos un restaurante de paso. Somos el sitio al que se vuelve.</p>
+    </div>
+    <div class="about-panel">
+      <h3 data-i18n="cifrasH3">El Rincón en cifras</h3>
+      <div class="stat-row"><span data-i18n="cifra1">Abierto desde</span><span class="stat-num">1978</span></div>
+      <div class="stat-row"><span data-i18n="cifra2">Generaciones al frente</span><span class="stat-num" data-i18n="cifra2val">2ª</span></div>
+      <div class="stat-row"><span data-i18n="cifra3">Valoración media</span><span class="stat-num">4.7 / 5</span></div>
+      <div class="stat-row"><span data-i18n="cifra4">Especialidad de la casa</span><span class="stat-num" data-i18n="cifra4val">Tortilla</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu section" id="carta">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="cartaEyebrow">Lo que se come aquí</span>
+      <h2 data-i18n="cartaH2">Cocina casera, sin atajos</h2>
+      <p data-i18n="cartaP">Guisos de cuchara, producto fresco de mercado y una tortilla que no necesita presentación. Esto es lo que no puede faltar en tu mesa.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <span class="tag" data-i18n="tag1">La Firma de la Casa</span>
+        <h3 data-i18n="dish1h">Tortilla de Patata</h3>
+        <p data-i18n="dish1p">Jugosa por dentro, dorada por fuera. La piden hasta los que juran que no les gusta la tortilla en ningún otro sitio.</p>
+      </div>
+      <div class="menu-card">
+        <span class="tag" data-i18n="tag2">De Cuchara</span>
+        <h3 data-i18n="dish2h">Carrilleras al Vino</h3>
+        <p data-i18n="dish2p">Carne que se deshace, cocinada a fuego lento como se hacía en casa de la abuela. Con patatas o puré, a elegir.</p>
+      </div>
+      <div class="menu-card">
+        <span class="tag" data-i18n="tag3">De Temporada</span>
+        <h3 data-i18n="dish3h">Gazpacho Andaluz</h3>
+        <p data-i18n="dish3p">Fresco, bien frío y con la receta de siempre. El primer plato que pide todo el que entra en verano.</p>
+      </div>
+      <div class="menu-card">
+        <span class="tag" data-i18n="tag4">Plato Fuerte</span>
+        <h3 data-i18n="dish4h">Macarrones a la Navarra</h3>
+        <p data-i18n="dish4p">Con sofrito de chorizo casero. Contundentes, sabrosos y con ese punto que solo da la cocina de toda la vida.</p>
+      </div>
+      <div class="menu-card">
+        <span class="tag" data-i18n="tag5">Del Mar</span>
+        <h3 data-i18n="dish5h">Sepia a la Plancha</h3>
+        <p data-i18n="dish5p">Sencilla y bien hecha, con un chorrito de aceite y ajo. Así de fácil, así de buena.</p>
+      </div>
+      <div class="menu-card">
+        <span class="tag" data-i18n="tag6">Para Terminar</span>
+        <h3 data-i18n="dish6h">Natillas Caseras</h3>
+        <p data-i18n="dish6p">El postre de siempre, hecho como se hacía antes. Ni más ni menos.</p>
+      </div>
+    </div>
+
+    <div class="menu-note">
+      <p style="margin-bottom:8px;"><strong data-i18n="menuNoteTitle">Menú del Día — de lunes a sábado</strong></p>
+      <p style="color:#cfe3d7; font-size:0.95rem;" data-i18n="menuNoteText">Dos platos bien servidos, postre y pan. La comida de barrio como debe ser, a precio de barrio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews section" id="opiniones">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="opinionesEyebrow">Lo que dicen de nosotros</span>
+      <h2 data-i18n="opinionesH2">Opiniones de nuestros clientes</h2>
+      <p data-i18n="opinionesP">Más que reseñas, son vecinos y visitantes que han vuelto una y otra vez.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote" data-i18n="rev1">"La tortilla es una de las mejores que he probado en Barcelona, y eso que he probado unas cuantas. El sitio no engaña: entras y sabes que vas a comer bien."</p>
+        <div class="reviewer">
+          <div class="reviewer-initial">M</div>
+          <div>
+            <div class="reviewer-name">Marta G.</div>
+            <div class="reviewer-meta" data-i18n="revMeta">Reseña en Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote" data-i18n="rev2">"Menú del día honesto, abundante y con sabor de casa. Las carrilleras se deshacían solas. Y el trato, de familia de verdad."</p>
+        <div class="reviewer">
+          <div class="reviewer-initial">D</div>
+          <div>
+            <div class="reviewer-name">David P.</div>
+            <div class="reviewer-meta" data-i18n="revMeta">Reseña en Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote" data-i18n="rev3">"Llevo yendo desde crío con mis padres y sigue igual: mismo cariño, mismos guisos, misma barra. Esto ya no se encuentra fácil."</p>
+        <div class="reviewer">
+          <div class="reviewer-initial">A</div>
+          <div>
+            <div class="reviewer-name">Andreu S.</div>
+            <div class="reviewer-meta" data-i18n="revMeta">Reseña en Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rating-summary">
+      <span class="score">4.7 ★</span>
+      <span data-i18n="ratingSummary">Valoración media según reseñas de clientes</span>
+    </div>
+  </div>
+</section>
+
+<section class="visit section" id="visitanos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="visitEyebrow">Te esperamos</span>
+      <h2 style="color:var(--verde-oscuro);" data-i18n="visitH2">Ven a comer como en casa</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="visit-grid">
+      <div class="info-card">
+        <h3 data-i18n="horarioH3">Horario</h3>
+        <div class="info-line"><span data-i18n="diaLV">Lunes a Viernes</span><span>6:00 – 15:30</span></div>
+        <div class="info-line"><span data-i18n="diaSab">Sábado</span><span>7:00 – 15:30</span></div>
+        <div class="info-line"><span data-i18n="diaDom">Domingo</span><span data-i18n="cerrado">Cerrado</span></div>
+      </div>
+      <div class="info-card alt">
+        <h3 data-i18n="dondeH3">Dónde Estamos</h3>
+        <p><address>Carrer de Calderón de la Barca, 129<br>08032 Barcelona, España</address></p>
+        <p data-i18n="metroText">Metro El Carmel (L5), a 3 minutos andando.</p>
+        <p style="margin-top:20px;"><a href="https://maps.app.goo.gl/hbakKccfbBfTCE846" target="_blank" rel="noopener" class="btn" style="background:var(--verde-puerta); color:var(--piedra-clara); padding:12px 24px; font-size:0.85rem;" data-i18n="mapsBtn">Ver en Google Maps</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reservar section" id="reservar">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="reservarEyebrow">Reserva tu mesa</span>
+      <h2 data-i18n="reservarH2">Te guardamos sitio en la barra de siempre</h2>
+      <p data-i18n="reservarP">Rellena el formulario o escríbenos directamente. Te confirmamos la mesa en cuanto podamos.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="reservar-grid">
+      <form class="reservar-form" id="reservaForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label data-i18n="labelNombre">Nombre</label>
+            <input type="text" required data-i18n-ph="phNombre" placeholder="Tu nombre">
+          </div>
+          <div class="form-field">
+            <label data-i18n="labelTelefono">Teléfono</label>
+            <input type="tel" required data-i18n-ph="phTelefono" placeholder="600 000 000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label data-i18n="labelFecha">Fecha</label>
+            <input type="date">
+          </div>
+          <div class="form-field">
+            <label data-i18n="labelPersonas">Personas</label>
+            <select>
+              <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field full">
+            <label data-i18n="labelComentario">Comentario (opcional)</label>
+            <input type="text" data-i18n-ph="phComentario" placeholder="Alergias, mesa exterior, cumpleaños...">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold" data-i18n="btnConfirmar">Confirmar Reserva</button>
+        <p class="reservar-note" data-i18n="reservarNote">Versión demo: este formulario no envía la reserva a un sistema real.</p>
+      </form>
+      <div class="reservar-direct">
+        <div class="direct-card">
+          <div class="icon">☎</div>
+          <div>
+            <h4 data-i18n="callTitle">Llámanos</h4>
+            <p data-i18n="callText">Reserva directa por teléfono, como toda la vida.</p>
+            <a href="tel:+34930000000" class="btn btn-outline" style="color:var(--piedra-clara); border-color:var(--piedra-clara);" data-i18n="callBtn">Llamar Ahora</a>
+          </div>
+        </div>
+        <div class="direct-card">
+          <div class="icon">✆</div>
+          <div>
+            <h4 data-i18n="waTitle">WhatsApp</h4>
+            <p data-i18n="waText">Escríbenos y te confirmamos la mesa al momento.</p>
+            <a href="https://wa.me/34930000000" target="_blank" rel="noopener" class="btn btn-green" data-i18n="waBtn">Reservar por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="brand-line">El Rincón Sevillano</div>
+    <p class="foot-tag" data-i18n="footTag">Desde 1978, dando bien de comer en El Carmel</p>
+    <div class="foot-links">
+      <a href="#historia" data-i18n="navHistoria">Historia</a>
+      <a href="#carta" data-i18n="navCarta">La Carta</a>
+      <a href="#opiniones" data-i18n="navOpiniones">Opiniones</a>
+      <a href="#visitanos" data-i18n="navVisitanos">Cómo Llegar</a>
+      <a href="#reservar" data-i18n="navReservar">Reservar</a>
+    </div>
+    <div class="fine">Carrer de Calderón de la Barca, 129 · 08032 Barcelona &nbsp;|&nbsp; © Bar El Rincón Sevillano</div>
+    <div class="demo-note" data-i18n="demoNote">Aviso legal: esta web es una versión demo con fines ilustrativos. Datos, teléfono y formulario de reserva no son operativos.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('navMenu').classList.toggle('open');
+  });
+
+  document.getElementById('reservaForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var msgs = {
+      es: 'Gracias. Esto es una versión demo: la reserva no se ha enviado a ningún sistema real.',
+      ca: 'Gràcies. Això és una versió demo: la reserva no s\'ha enviat a cap sistema real.',
+      en: 'Thank you. This is a demo version: the booking has not been sent to a real system.'
+    };
+    alert(msgs[currentLang] || msgs.es);
+  });
+
+  var translations = {
+    brandTop: { es:'Bar · Restaurante', ca:'Bar · Restaurant', en:'Bar · Restaurant' },
+    navHistoria: { es:'Historia', ca:'Història', en:'History' },
+    navCarta: { es:'La Carta', ca:'La Carta', en:'Menu' },
+    navOpiniones: { es:'Opiniones', ca:'Opinions', en:'Reviews' },
+    navVisitanos: { es:'Cómo Llegar', ca:'Com Arribar', en:'Getting Here' },
+    navReservar: { es:'Reservar', ca:'Reservar', en:'Book a Table' },
+    heroBadge: { es:'Desde 1978 · El Carmel, Barcelona', ca:'Des de 1978 · El Carmel, Barcelona', en:'Since 1978 · El Carmel, Barcelona' },
+    heroTagline: { es:'"Dando bien de comer" desde hace más de cuatro décadas', ca:'"Donant bon menjar" des de fa més de quatre dècades', en:'"Serving good food" for more than four decades' },
+    heroBtnCarta: { es:'Ver la Carta', ca:'Veure la Carta', en:'View Menu' },
+    heroBtnReservar: { es:'Reservar Mesa', ca:'Reservar Taula', en:'Book a Table' },
+    heroBtnLlegar: { es:'Cómo Llegar', ca:'Com Arribar', en:'Getting Here' },
+    rib1: { es:'★ Tortilla de patata casera', ca:'★ Truita de patata casolana', en:'★ Homemade potato omelette' },
+    rib2: { es:'★ Menú del día', ca:'★ Menú del dia', en:'★ Daily set menu' },
+    rib3: { es:'★ Carrilleras al vino', ca:'★ Galtes al vi', en:'★ Wine-braised pork cheeks' },
+    rib4: { es:'★ Gazpacho de temporada', ca:'★ Gaspatxo de temporada', en:'★ Seasonal gazpacho' },
+    rib5: { es:'★ Macarrones a la navarra', ca:'★ Macarrons a la navarra', en:'★ Navarra-style macaroni' },
+    rib6: { es:'★ Ambiente familiar desde 1978', ca:'★ Ambient familiar des de 1978', en:'★ Family atmosphere since 1978' },
+    historiaEyebrow: { es:'Nuestra Historia', ca:'La Nostra Història', en:'Our History' },
+    historiaH2: { es:'Un rincón de Andalucía en pleno Carmel', ca:'Un racó d\'Andalusia al bell mig del Carmel', en:'A corner of Andalusia in the heart of El Carmel' },
+    historiaP1: { es:'Corría 1978 cuando <strong>Mercedes</strong>, granadina, y <strong>Juan</strong>, sevillano, abrieron las puertas de este bar con una idea muy sencilla: dar bien de comer, con cariño y sin prisas. Cuatro décadas después, sus hijos <strong>Jordi y Laura</strong> siguen al frente de los fogones, manteniendo intacta la decoración, el trato y ese sabor de siempre.', ca:'Corria el 1978 quan la <strong>Mercedes</strong>, granadina, i en <strong>Juan</strong>, sevillà, van obrir les portes d\'aquest bar amb una idea molt senzilla: donar bon menjar, amb carinyo i sense presses. Quatre dècades després, els seus fills <strong>Jordi i Laura</strong> continuen al capdavant dels fogons, mantenint intacta la decoració, el tracte i aquell sabor de sempre.', en:'It was 1978 when <strong>Mercedes</strong>, from Granada, and <strong>Juan</strong>, from Seville, opened the doors of this bar with a very simple idea: serve good food, with care and without rushing. Four decades later, their children <strong>Jordi and Laura</strong> still run the kitchen, keeping the decor, the warmth and that same flavour intact.' },
+    historiaP2: { es:'Aquí no encontrarás cartas de diseño ni platos de moda. Encontrarás una cocina de cuchara, guisos que llevan horas al fuego y una tortilla que, según cuentan los vecinos del barrio, es de las mejores de Barcelona. También encontrarás la bufanda del Betis colgada en la pared, tertulia de barra y clientes que llevan comiendo aquí desde niños.', ca:'Aquí no trobaràs cartes de disseny ni plats de moda. Trobaràs una cuina de cullera, guisats que porten hores al foc i una truita que, segons diuen els veïns del barri, és de les millors de Barcelona. També hi trobaràs la bufanda del Betis penjada a la paret, tertúlia de barra i clients que hi mengen des de petits.', en:'You won\'t find a designer menu or trendy dishes here. You\'ll find slow-cooked home cooking, stews that simmer for hours, and an omelette that, according to the neighbours, is one of the best in Barcelona. You\'ll also find a Betis football scarf on the wall, bar-side chatter, and customers who have been eating here since childhood.' },
+    historiaP3: { es:'No somos un restaurante de paso. Somos el sitio al que se vuelve.', ca:'No som un restaurant de pas. Som el lloc al qual es torna.', en:'We\'re not a place you pass through. We\'re the place you come back to.' },
+    cifrasH3: { es:'El Rincón en cifras', ca:'El Rincón en xifres', en:'El Rincón in numbers' },
+    cifra1: { es:'Abierto desde', ca:'Obert des de', en:'Open since' },
+    cifra2: { es:'Generaciones al frente', ca:'Generacions al capdavant', en:'Generations running it' },
+    cifra2val: { es:'2ª', ca:'2a', en:'2nd' },
+    cifra3: { es:'Valoración media', ca:'Valoració mitjana', en:'Average rating' },
+    cifra4: { es:'Especialidad de la casa', ca:'Especialitat de la casa', en:'House speciality' },
+    cifra4val: { es:'Tortilla', ca:'Truita', en:'Omelette' },
+    cartaEyebrow: { es:'Lo que se come aquí', ca:'El que es menja aquí', en:'What you eat here' },
+    cartaH2: { es:'Cocina casera, sin atajos', ca:'Cuina casolana, sense dreceres', en:'Home cooking, no shortcuts' },
+    cartaP: { es:'Guisos de cuchara, producto fresco de mercado y una tortilla que no necesita presentación. Esto es lo que no puede faltar en tu mesa.', ca:'Guisats de cullera, producte fresc de mercat i una truita que no necessita presentació. Això és el que no pot faltar a la teva taula.', en:'Slow-cooked stews, fresh market produce, and an omelette that needs no introduction. This is what belongs on your table.' },
+    tag1: { es:'La Firma de la Casa', ca:'La Signatura de la Casa', en:'House Signature' },
+    dish1h: { es:'Tortilla de Patata', ca:'Truita de Patata', en:'Potato Omelette' },
+    dish1p: { es:'Jugosa por dentro, dorada por fuera. La piden hasta los que juran que no les gusta la tortilla en ningún otro sitio.', ca:'Sucosa per dins, daurada per fora. La demanen fins i tot els que juren que no els agrada la truita a cap altre lloc.', en:'Juicy inside, golden outside. Even people who swear they don\'t like omelette anywhere else ask for it.' },
+    tag2: { es:'De Cuchara', ca:'De Cullera', en:'Stew' },
+    dish2h: { es:'Carrilleras al Vino', ca:'Galtes al Vi', en:'Wine-Braised Pork Cheeks' },
+    dish2p: { es:'Carne que se deshace, cocinada a fuego lento como se hacía en casa de la abuela. Con patatas o puré, a elegir.', ca:'Carn que es desfà, cuinada a foc lent com es feia a casa de l\'àvia. Amb patates o puré, a triar.', en:'Meat that falls apart, slow-cooked the way grandma used to. With potatoes or mash, your choice.' },
+    tag3: { es:'De Temporada', ca:'De Temporada', en:'Seasonal' },
+    dish3h: { es:'Gazpacho Andaluz', ca:'Gaspatxo Andalús', en:'Andalusian Gazpacho' },
+    dish3p: { es:'Fresco, bien frío y con la receta de siempre. El primer plato que pide todo el que entra en verano.', ca:'Fresc, ben fred i amb la recepta de sempre. El primer plat que demana tothom que entra a l\'estiu.', en:'Fresh, ice-cold, and made to the same recipe as always. The first thing everyone orders in summer.' },
+    tag4: { es:'Plato Fuerte', ca:'Plat Fort', en:'Main Dish' },
+    dish4h: { es:'Macarrones a la Navarra', ca:'Macarrons a la Navarra', en:'Navarra-Style Macaroni' },
+    dish4p: { es:'Con sofrito de chorizo casero. Contundentes, sabrosos y con ese punto que solo da la cocina de toda la vida.', ca:'Amb sofregit de xoriço casolà. Contundents, saborosos i amb aquell punt que només dona la cuina de tota la vida.', en:'With a homemade chorizo sofrito. Hearty, full of flavour, with that touch only old-school cooking gives.' },
+    tag5: { es:'Del Mar', ca:'Del Mar', en:'From the Sea' },
+    dish5h: { es:'Sepia a la Plancha', ca:'Sípia a la Planxa', en:'Grilled Cuttlefish' },
+    dish5p: { es:'Sencilla y bien hecha, con un chorrito de aceite y ajo. Así de fácil, así de buena.', ca:'Senzilla i ben feta, amb un rajolí d\'oli i all. Així de fàcil, així de bona.', en:'Simple and well made, with a drizzle of oil and garlic. That easy, that good.' },
+    tag6: { es:'Para Terminar', ca:'Per Acabar', en:'To Finish' },
+    dish6h: { es:'Natillas Caseras', ca:'Natilles Casolanes', en:'Homemade Custard' },
+    dish6p: { es:'El postre de siempre, hecho como se hacía antes. Ni más ni menos.', ca:'La postres de sempre, feta com es feia abans. Ni més ni menys.', en:'The classic dessert, made the way it always was. No more, no less.' },
+    menuNoteTitle: { es:'Menú del Día — de lunes a sábado', ca:'Menú del Dia — de dilluns a dissabte', en:'Set Menu — Monday to Saturday' },
+    menuNoteText: { es:'Dos platos bien servidos, postre y pan. La comida de barrio como debe ser, a precio de barrio.', ca:'Dos plats ben servits, postres i pa. El menjar de barri com ha de ser, a preu de barri.', en:'Two generous courses, dessert and bread. Neighbourhood food the way it should be, at a neighbourhood price.' },
+    opinionesEyebrow: { es:'Lo que dicen de nosotros', ca:'El que diuen de nosaltres', en:'What people say about us' },
+    opinionesH2: { es:'Opiniones de nuestros clientes', ca:'Opinions dels nostres clients', en:'Customer Reviews' },
+    opinionesP: { es:'Más que reseñas, son vecinos y visitantes que han vuelto una y otra vez.', ca:'Més que ressenyes, són veïns i visitants que han tornat una vegada i una altra.', en:'More than reviews, these are neighbours and visitors who keep coming back.' },
+    rev1: { es:'"La tortilla es una de las mejores que he probado en Barcelona, y eso que he probado unas cuantas. El sitio no engaña: entras y sabes que vas a comer bien."', ca:'"La truita és una de les millors que he provat a Barcelona, i mira que n\'he provades. El lloc no enganya: hi entres i saps que menjaràs bé."', en:'"The omelette is one of the best I\'ve tried in Barcelona, and I\'ve tried quite a few. The place doesn\'t lie: you walk in and know you\'ll eat well."' },
+    rev2: { es:'"Menú del día honesto, abundante y con sabor de casa. Las carrilleras se deshacían solas. Y el trato, de familia de verdad."', ca:'"Menú del dia honest, abundant i amb sabor de casa. Les galtes es desfeien soles. I el tracte, de família de veritat."', en:'"Honest, generous set menu with a real homemade taste. The pork cheeks fell apart on their own. And the service, truly like family."' },
+    rev3: { es:'"Llevo yendo desde crío con mis padres y sigue igual: mismo cariño, mismos guisos, misma barra. Esto ya no se encuentra fácil."', ca:'"Hi vaig des de petit amb els meus pares i continua igual: mateix carinyo, mateixos guisats, mateixa barra. Això ja no es troba fàcilment."', en:'"I\'ve been coming since I was a kid with my parents and it\'s still the same: same warmth, same stews, same bar. You don\'t find that easily anymore."' },
+    revMeta: { es:'Reseña en Google', ca:'Ressenya a Google', en:'Google Review' },
+    ratingSummary: { es:'Valoración media según reseñas de clientes', ca:'Valoració mitjana segons ressenyes de clients', en:'Average rating based on customer reviews' },
+    visitEyebrow: { es:'Te esperamos', ca:'T\'esperem', en:'We\'re waiting for you' },
+    visitH2: { es:'Ven a comer como en casa', ca:'Vine a menjar com a casa', en:'Come eat like you\'re at home' },
+    horarioH3: { es:'Horario', ca:'Horari', en:'Opening Hours' },
+    diaLV: { es:'Lunes a Viernes', ca:'Dilluns a Divendres', en:'Monday to Friday' },
+    diaSab: { es:'Sábado', ca:'Dissabte', en:'Saturday' },
+    diaDom: { es:'Domingo', ca:'Diumenge', en:'Sunday' },
+    cerrado: { es:'Cerrado', ca:'Tancat', en:'Closed' },
+    dondeH3: { es:'Dónde Estamos', ca:'On Som', en:'Where We Are' },
+    metroText: { es:'Metro El Carmel (L5), a 3 minutos andando.', ca:'Metro El Carmel (L5), a 3 minuts caminant.', en:'El Carmel Metro (L5), 3 minutes on foot.' },
+    mapsBtn: { es:'Ver en Google Maps', ca:'Veure a Google Maps', en:'View on Google Maps' },
+    reservarEyebrow: { es:'Reserva tu mesa', ca:'Reserva la teva taula', en:'Book your table' },
+    reservarH2: { es:'Te guardamos sitio en la barra de siempre', ca:'Et guardem lloc a la barra de sempre', en:'We\'ll save you a spot at the same old bar' },
+    reservarP: { es:'Rellena el formulario o escríbenos directamente. Te confirmamos la mesa en cuanto podamos.', ca:'Omple el formulari o escriu-nos directament. Et confirmem la taula tan aviat com puguem.', en:'Fill in the form or message us directly. We\'ll confirm your table as soon as we can.' },
+    labelNombre: { es:'Nombre', ca:'Nom', en:'Name' },
+    phNombre: { es:'Tu nombre', ca:'El teu nom', en:'Your name' },
+    labelTelefono: { es:'Teléfono', ca:'Telèfon', en:'Phone' },
+    phTelefono: { es:'600 000 000', ca:'600 000 000', en:'600 000 000' },
+    labelFecha: { es:'Fecha', ca:'Data', en:'Date' },
+    labelPersonas: { es:'Personas', ca:'Persones', en:'People' },
+    labelComentario: { es:'Comentario (opcional)', ca:'Comentari (opcional)', en:'Comment (optional)' },
+    phComentario: { es:'Alergias, mesa exterior, cumpleaños...', ca:'Al·lèrgies, taula exterior, aniversari...', en:'Allergies, outdoor table, birthday...' },
+    btnConfirmar: { es:'Confirmar Reserva', ca:'Confirmar Reserva', en:'Confirm Booking' },
+    reservarNote: { es:'Versión demo: este formulario no envía la reserva a un sistema real.', ca:'Versió demo: aquest formulari no envia la reserva a cap sistema real.', en:'Demo version: this form does not send the booking to a real system.' },
+    callTitle: { es:'Llámanos', ca:'Truca\'ns', en:'Call Us' },
+    callText: { es:'Reserva directa por teléfono, como toda la vida.', ca:'Reserva directa per telèfon, com de sempre.', en:'Book directly by phone, the old-fashioned way.' },
+    callBtn: { es:'Llamar Ahora', ca:'Truca Ara', en:'Call Now' },
+    waTitle: { es:'WhatsApp', ca:'WhatsApp', en:'WhatsApp' },
+    waText: { es:'Escríbenos y te confirmamos la mesa al momento.', ca:'Escriu-nos i et confirmem la taula a l\'instant.', en:'Message us and we\'ll confirm your table right away.' },
+    waBtn: { es:'Reservar por WhatsApp', ca:'Reservar per WhatsApp', en:'Book via WhatsApp' },
+    footTag: { es:'Desde 1978, dando bien de comer en El Carmel', ca:'Des de 1978, donant bon menjar al Carmel', en:'Since 1978, serving good food in El Carmel' },
+    demoNote: { es:'Aviso legal: esta web es una versión demo con fines ilustrativos. Datos, teléfono y formulario de reserva no son operativos.', ca:'Avís legal: aquesta web és una versió demo amb finalitats il·lustratives. Dades, telèfon i formulari de reserva no són operatius.', en:'Legal notice: this website is a demo version for illustrative purposes. Details, phone number and booking form are not operational.' }
+  };
+
+  var currentLang = localStorage.getItem('rincon-lang') || 'es';
+
+  function applyLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    localStorage.setItem('rincon-lang', lang);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if (translations[key] && translations[key][lang]) {
+        el.innerHTML = translations[key][lang];
+      }
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-ph');
+      if (translations[key] && translations[key][lang]) {
+        el.setAttribute('placeholder', translations[key][lang]);
+      }
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      applyLang(btn.getAttribute('data-lang'));
+    });
+  });
+
+  applyLang(currentLang);
+</script>
+
+</body>
+</html>
